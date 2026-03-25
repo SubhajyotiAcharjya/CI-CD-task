@@ -1,10 +1,13 @@
-name: Insecure CI Pipeline
+name: Secure CI Pipeline
 
 on: [push]
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    env:
+      APP_ENV: production
 
     steps:
       - name: Checkout code
@@ -13,5 +16,5 @@ jobs:
       - name: Run app
         run: python app.py
 
-      - name: Use secret (INSECURE)
-        run: echo "My password is 12345"
+      - name: Use secret securely
+        run: echo "Secret is ${{ secrets.MY_SECRET }}"
